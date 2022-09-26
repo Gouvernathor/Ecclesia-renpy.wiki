@@ -106,7 +106,7 @@ The taken format is SCORES. All the scores for each party are averaged, and the 
 
 ### MedianScore
 
-The taken format is SCORES. The medians of all the scores for each party are computed, and the party with the best median gets all the seats. This is also called Majority Judgment.
+The taken format is SCORES. This is also called Majority Judgment. The medians of all the scores for each party are computed, and the party with the best median gets all the seats. If there's a tie, the non-winners are removed, and the contingency which defaults to the AverageScore is called.
 
 ### Proportional
 
