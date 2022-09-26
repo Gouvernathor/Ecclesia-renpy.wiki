@@ -1,0 +1,5 @@
+Welcome to the Ecclesia wiki!
+
+Ecclesia is a framework for political simulations with Ren'Py. Its purpose is to model just about any representative political system (the limitations are known and will be documented... eventually), including the structure of its parliament and executive, and particularly the election system as a whole.
+
+A large part of it is just a class architecture, so it (or a large part of it) can be used just as-is in Python.
