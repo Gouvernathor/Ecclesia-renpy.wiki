@@ -6,11 +6,11 @@ This is the class hierarchy for election-related objects. Each of the primary ti
 
 ElectionMethod is a class representing an election system as a whole (more precisely, the election system of an electoral district). It has one method, `election`, which takes a pool of citizens, each having opinions, and returns the number of seats each party won as a list of (party, number of seats) pairs.
 
-The ElectionMethod constructor takes two arguments, one voting method, and one attribution method. What these are is described further down. The voting method's return_format needs to be the same as the attribution method's taken_format.
+The ElectionMethod constructor takes two arguments, one [voting method](#votingmethod), and one [attribution method](#attribution). What these are is described further down. The voting method's return_format needs to be the same as the attribution method's taken_format.
 
 ### Sortition
 
-Sortition is an exception, in that it's a particular ElectionMethod which is not made of a separate voting method and attribution method... since there is no vote. Its constructor takes a number of seats to allocate, and the `election` method draws that number of citizens among the pool, giving one seat for each.
+Sortition is an exception, in that it's a particular ElectionMethod which is not made of a separate voting method and attribution method... since there is no vote. Its constructor takes a number of seats to allocate, and the `election` method draws that many citizens among the pool, giving each one a seat. It's not yet implemented.
 
 ## Vote formats
 
