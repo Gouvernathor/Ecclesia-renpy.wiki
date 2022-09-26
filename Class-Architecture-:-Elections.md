@@ -12,9 +12,9 @@ The ElectionMethod constructor takes two arguments, one voting method, and one a
 
 Sortition is an exception, in that it's a particular ElectionMethod which is not made of a separate voting method and attribution method... since there is no vote. Its constructor takes a number of seats to allocate, and the `election` method draws that number of citizens among the pool, giving one seat for each.
 
-## Votes format
+## Vote formats
 
-These need to be addressed before we go on to attribution methods. Due to their very dissimilar nature, voting methods return the votes in different formats. There are three, listed in the `results_format` module. I addition, `results_format.formats` contains them all so you can do, for example, `isinstance(thingy, result_format.formats)`.
+These need to be addressed before we go on to attribution methods. Due to their very dissimilar nature, voting methods return the votes in different formats. There are three, listed in the `results_format` module. In addition, the `results_format.formats` object contains them all so you can do, for example, `isinstance(thingy, result_format.formats)`.
 
 ### SIMPLE
 
@@ -22,7 +22,7 @@ This is a {party : number of votes} dict. Yes, just as the name says.
 
 ### ORDER
 
-This is an iterable of iterables. The inner iterables are ordered lists of parties, and each inner iterable is for one ballot. The parties in each ballot are listed by order of preference (favorite coming first).
+This is an iterable of iterables. The inner iterables are ordered lists of parties, and each inner iterable is for one ballot. The parties in each ballot are listed by order of preference (favorite coming first). In the future, this could be expanded to be {ordered tuple of parties : count} dicts, to compress the data forlarge elections with many repeated identical ballots.
 
 ### SCORES
 
@@ -38,9 +38,9 @@ Every iterable should have the same length, it's an error if they're not.
 
 VotingMethod is an abstract/mixin class representing the way people vote. The constructor of this base class doesn't take arguments, although some subclasses may. It has one method, `vote`, which takes a pool of citizens, and returns the result of the vote as one of results_format. The format each actual voting method returns is stored as the `return_format` **class** attribute of the subclass (it's None for VotingMethod itself, since it's an abstract base class).
 
-It has one other class attribute, `name`, which is required for a subclass to be instanciable (it's also None for VotingMethod itself). Giving a subclass a name makes it be stored in the `voting_methods` list - although that behavior may be changed in the future.
+It has one other class attribute, `name`, which is required for a subclass to be instanciable (it's also None for VotingMethod itself). Giving a subclass a name makes it be stored in the `voting_methods` list - although that behavior may be changed in the future to match the Attribution one.
 
-Four subclasses of VotingMethod are included - which doesn't mean all four are *implemented*.
+Four subclasses of VotingMethod are included - which doesn't mean all four are actually implemented.
 
 ### SingleVote
 
