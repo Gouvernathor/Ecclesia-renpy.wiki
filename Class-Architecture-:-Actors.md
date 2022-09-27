@@ -33,7 +33,9 @@ This is a voter in the election system. In addition to having opinions (and the 
 
 In addition to the opinions and to supporting the `^` operator - although Party is not a subclass of Citizen - it takes a `name` required argument, and the `color` and `alignment` optional arguments.`color` and `alignment` set the same underlying value, and can be accessed and modified afterwards as attributes and properties. `argument` should be given a value between 1.0 and 0.0, although Parties constructed from a color may have an alignment value higher that 1.0. If a `color` is given, `alignment` is ignored, and if no `color` is given, one is generated from the alignment. An alignment of 0.0 matches a red color, and an alignment of 1.0 matches a blue or purple color. `Party.huemax` - a class attribute - is the hue of a color matching an alignment of 1.0, .66 is a pure blue and .75 is purple.
 
-Party has a `generate` classmethod, taking an `npartis` required argument and a `pool` optional argument. It returns a list of `npartis` new Parties, whose opinions, while still partly random, will tend to follow the opinions of the Citizens passed in `pool`.
+If neither is given, the alignment is calculated from the opinions, using a formula where opinions of lower indices have more influence and where lower value draw the alignment towards 0.
+
+Party has a `generate` classmethod, taking an `npartis` required argument and a `pool` optional argument. It returns a list of `npartis` new Parties, whose opinions, while still partly random, will tend to follow the opinions of the Citizens passed in `pool`. To generate names for the parties, it draws from the `actors.partynamepool` tuple.
 
 ### Bill
 
