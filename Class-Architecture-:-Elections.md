@@ -10,7 +10,7 @@ The ElectionMethod constructor takes two arguments, one [voting method](#votingm
 
 ### Sortition
 
-Sortition is an exception, in that it's a particular ElectionMethod which is not made of a separate voting method and attribution method... since there is no vote. Its constructor takes a number of seats to allocate, and the `election` method draws that many citizens among the pool, giving each one a seat. It's not yet implemented.
+Sortition is an exception, in that it's a particular ElectionMethod which is not made of a separate voting method and attribution method... since there is no vote. Its constructor takes a number of seats to allocate, and the `election` method draws that many citizens among the pool, giving each one a seat. As a special case, it returns a list of (citizen, n_seats) pairs, and so may not be supported by code expecting party instances.
 
 ## Vote formats
 
@@ -22,7 +22,7 @@ This is a {party : number of votes} dict. Yes, just as the name says.
 
 ### ORDER
 
-This is an iterable of iterables. The inner iterables are ordered lists of parties, and each inner iterable is for one ballot. The parties in each ballot are listed by order of preference (favorite coming first). In the future, this could be expanded to be {ordered tuple of parties : count} dicts, to compress the data forlarge elections with many repeated identical ballots.
+This is an iterable of iterables. The inner iterables are ordered lists of parties, and each inner iterable is for one ballot. The parties in each ballot are listed by order of preference (favorite coming first). In the future, this could be expanded to be {ordered tuple of parties : count} dicts, to compress the data for large elections with many repeated identical ballots.
 
 ### SCORES
 
@@ -72,7 +72,7 @@ The return format is SIMPLE.
 
 Attribution is an abstract/mixin class representing the way seats are attributed to parties.
 
-The constructor takes the `nseats` required argument, representing the number of seats to allocate, as well as the `randomobj` optional argument which takes an object which must implement python's random object interface and is used to resolve ties in a pseudo-random but deterministic way, and the `randomkey` optional argument which if given must be a valid seed for python's random.Random object, and will be the seed for a generated object generated at instanciation. At most one of randomkey and randomobj can be given. Not all subclasses use the random object, but no other tie-breaking method is used.
+The constructor takes the `nseats` required argument, representing the number of seats to allocate, and the `randomobj` optional argument which takes an object which must implement python's random object interface and is used to resolve ties in a pseudo-random but deterministic way, and the `randomkey` optional argument which if given must be a valid seed for python's random.Random object, and will be the seed for a generated object generated at instanciation. At most one of randomkey and randomobj can be given. Not all subclasses use the random object, but no other tie-breaking method is used.
 
 Attribution has one method, `attrib`, which takes the result of a vote, and returns a in iterable of (party, number of seats) pairs. The format each actual attribution method takes is stored as the `taken_format` **class** attribute of the subclass (it's None for Attribution itself, since it's an abstract base class).
 
@@ -82,7 +82,7 @@ Some subclasses can fail under certain conditions (such as the infamous Condorce
 
 ### Plurality
 
-The taken format is SIMPLE. The party with the most votes wins *all* the seats. This represents the First-past-the-post system. If the number of seats is higher than 1, it's similar to the winner-takes-all system in american presidential elections.
+The taken format is SIMPLE. The party with the most votes wins *all* the seats. This represents the First-past-the-post system. If the number of seats is higher than 1, it's similar to the winner-takes-all system in american presidential elections (at the state level).
 
 ### SuperMajority
 
@@ -118,8 +118,8 @@ This implements the highest-averages method for proportional apportionment, also
 
 #### LargestRemainder
 
-This implements the largest-remainder method for proportional apportionment, in the form of the Hare method. It works by first computing the `votes/total_votes` ratio for each party. Each party is given the integer part of that ratio, and the remainder is stored. The party with the highest remainder is given a seat, and the process is repeated until all the seats are filled.
+This implements the largest-remainder method for proportional apportionment, in the form of the Hare method. It works by first computing the `votes/total_votes` ratio for each party. Each party is given the integer part of that ratio, and the remainder is stored. The party with the largest remainder is given a seat, and the process is repeated until all the seats are filled.
 
 ### Randomize
 
-The taken format is SIMPLE. It randomly takes a ballot and gives a seat to the party it represents, until all the seats are filled. It's an alternative to the Sortition election method, which is less realistic but ends up in parties being seated, rather than individual citizens.
+The taken format is SIMPLE. It randomly takes a ballot and gives a seat to the party it represents, until all the seats are filled. It's an alternative to the Sortition election method, which is less realistic but results in parties being seated, rather than individual citizens.
